@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--gold:#e8bf79;--ink:#f7f1de;--muted:#b5c4bb;--panel:#17251fec;--line:#91a39947;--green:#a9c2a1}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#182621;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);font-size:15px}button{font:inherit;cursor:pointer;color:var(--ink);background:#26392f;border:1px solid #9bb3a04a;border-radius:5px;padding:9px 13px;transition:background .15s}button:hover{background:#3c5246}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button.primary{background:var(--gold);color:#1b251e;border-color:var(--gold);font-weight:800}button.primary:hover{background:#f4d395}h1,h2,h3,p{margin:0}#game{width:100%;height:100%;position:relative;isolation:isolate;background:linear-gradient(#718c9c 0%,#a8bbc0 54%,#b4bdaa 100%)}#world{position:absolute;inset:0;width:100%;height:100%;outline:0;touch-action:none;display:block;cursor:crosshair}#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 47%,transparent 55%,#0b161d46 100%),linear-gradient(#14221c7a,transparent 19%,transparent 79%,#121d18b1);z-index:1}.top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 25px;z-index:2}.brand{display:flex;align-items:center;gap:10px}.brand>span{font-size:34px;color:var(--gold);text-shadow:0 2px 5px #0008}.name{font-family:'Barlow Condensed',Impact,sans-serif;font-size:28px;letter-spacing:2px;font-weight:600;text-shadow:0 2px 6px #0008}.subtitle{font-size:10px;letter-spacing:2.2px;color:#edf1e8;text-shadow:0 2px 4px #000}.toolbar{display:flex;gap:8px}.toolbar button{background:#14251fc4;font-size:14px;backdrop-filter:blur(8px)}kbd{display:inline-block;padding:2px 5px;border:1px solid #d9e8d987;border-radius:3px;min-width:18px;text-align:center;font:600 11px system-ui;color:#f6edda}.time{position:absolute;top:82px;left:26px;display:flex;flex-direction:column;gap:4px;text-shadow:0 2px 6px #000;background:#12221bc2;padding:12px 15px;border-left:2px solid var(--gold);border-radius:3px;z-index:2}.time strong{font-size:16px}.time span{font-size:13px;color:#d6e3d8}.center{position:absolute;left:50%;top:50%;width:0;height:0;z-index:2;pointer-events:none}.reticle{position:absolute;width:16px;height:16px;left:-8px;top:-8px;filter:drop-shadow(0 1px 2px #000)}.reticle::before,.reticle::after{content:'';position:absolute;background:#fff9dfc9;border-radius:1px}.reticle::before{width:14px;height:2px;left:1px;top:7px}.reticle::after{width:2px;height:14px;left:7px;top:1px}#targetLabel{position:absolute;top:18px;left:0;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:white;text-shadow:0 1px 5px #000,0 1px 3px #000;font-weight:700}#objective{position:absolute;top:89px;right:25px;max-width:285px;width:calc(100% - 24px);background:#14231ebc;border:1px solid #ffffff26;border-radius:6px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;z-index:2;backdrop-filter:blur(6px)}.eyebrow{font-size:11px;letter-spacing:1.7px;color:var(--gold);font-weight:700}#objective strong{font-size:17px;font-weight:700}#objectiveText{font-size:13px;color:#d4e0d7;line-height:1.4}#objectiveProgress{font-size:12px;color:var(--gold);margin-top:2px}.bottom{position:absolute;bottom:19px;left:25px;right:25px;display:grid;grid-template-columns:220px 1fr 180px;align-items:end;gap:20px;z-index:2;pointer-events:none}.vitals{padding:12px;background:#14221cd1;border:1px solid #d9e8d927;border-radius:6px;backdrop-filter:blur(6px)}.stat{display:grid;grid-template-columns:77px 1fr 28px;gap:6px;align-items:center;font-size:12px;margin:7px 0;color:#e6e9dc}.stat b{font-size:11px;text-align:right;font-variant-numeric:tabular-nums}.track{height:5px;background:#ffffff23;border-radius:8px;overflow:hidden}.track i{display:block;height:100%;border-radius:8px}.footnote{font-size:10px;letter-spacing:1.3px;color:var(--muted);border-top:1px solid #ffffff29;padding-top:9px;margin-top:10px}.belt{align-self:end;justify-self:center;text-align:center}#slots{display:flex;gap:6px;align-items:center;justify-content:center}.slot{width:57px;height:55px;background:#14231fda;border:1px solid #abc1ad70;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 2px 10px #14211c50}.slot em{font-style:normal;font-size:22px}.slot span{font-size:11px;color:#e1eadd}.control-hint{font-size:11px;color:#eee;margin:10px 0 0;text-shadow:0 1px 6px #000;letter-spacing:.5px}.navigation{background:#13231ccc;border:1px solid #dce7d62b;border-radius:6px;padding:8px;backdrop-filter:blur(6px)}#map{display:block;width:100%;height:auto;border-radius:3px;background:#1c342c}#compass{text-align:center;font-size:12px;letter-spacing:2px;margin-bottom:5px;color:var(--gold);font-weight:700}.map-legend{display:flex;justify-content:space-between;font-size:9px;color:#ecf0dd;margin-top:6px;gap:3px}#actionPrompt{position:absolute;left:50%;top:calc(50% + 51px);transform:translateX(-50%);padding:9px 12px;background:#101c17d9;border:1px solid #ffffff28;border-radius:6px;display:none;gap:12px;align-items:center;z-index:3;white-space:nowrap}#actionPrompt.visible{display:flex}#actionPrompt span{font-weight:700;font-size:15px}#interactBtn{padding:7px 9px;font-size:13px}#toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);color:#f7eddb;font-weight:700;background:#15261fe6;padding:13px 17px;border:1px solid #bdcbb766;z-index:4;border-radius:6px;text-align:center;opacity:0;transition:opacity .2s;max-width:min(520px,90vw);pointer-events:none}#toast.show{opacity:1}#overlay{display:none;position:absolute;inset:0;z-index:10;background:#101c18a0;backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:18px}#overlay.active{display:flex}.panel{width:min(660px,100%);max-height:92%;overflow:auto;background:#17251ff5;border:1px solid #859b8899;border-radius:12px;padding:26px;box-shadow:0 20px 90px #0009}.panel.hero{padding:0;width:min(780px,100%);overflow:hidden;background:#17251f}.hero-image{height:220px;background:linear-gradient(0deg,#17251f,transparent 80%),url(../wilderness.png) center 40%/cover;padding:24px;display:flex;flex-direction:column;justify-content:end}.hero h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(42px,7vw,65px);letter-spacing:3px;line-height:1}.hero .hero-body{padding:4px 28px 28px}.hero p{color:#d8e1d6;line-height:1.6;margin:8px 0 18px;font-size:16px}.panel h2{font-family:'Barlow Condensed',Impact,sans-serif;font-size:34px;letter-spacing:1px;margin:4px 0 8px}.panel h3{font-size:16px;margin:16px 0 8px}.panel p{line-height:1.5;color:#c6d2c7;margin-bottom:12px}.panel .buttons{display:flex;flex-wrap:wrap;gap:9px}.panel .buttons button{flex:1}.panel-header{display:flex;justify-content:space-between;gap:8px;align-items:start}.close{background:transparent;color:#e2eadc;border:1px solid #7c938075;padding:5px 10px;font-size:20px}.action-list{display:grid;gap:8px}.action-row{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;background:#22382c;width:100%}.action-row .emoji{font-size:25px}.action-row div{flex:1}.action-row strong{display:block;font-size:15px}.action-row small{display:block;color:#c7d4c8;font-size:12px;margin-top:4px;line-height:1.4}.action-row .cost{color:var(--gold);font-size:12px;max-width:110px;text-align:right}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.item{background:#22342a;border:1px solid #435b49;border-radius:6px;padding:10px;min-height:70px}.item strong{display:block;font-size:22px}.item small{color:#b9c9bd;font-size:12px}.skill{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:9px 0;font-size:14px}.skill .track{width:44%;height:7px}.journal-entry{padding:9px 0;border-bottom:1px solid #9eb3a23b;font-size:14px;line-height:1.5;color:#d2ded1}.journal-entry small{color:var(--gold);display:block;font-size:11px}.panel a{color:var(--gold);text-decoration:none}.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0 20px;color:#c9d8cd;font-size:13px}.controls div{padding:9px;border-radius:5px;background:#26372d}.controls kbd{margin-right:5px}#touch{display:none;position:absolute;bottom:120px;left:10px;right:10px;z-index:3;justify-content:space-between;align-items:end;pointer-events:none}.dpad,.dpad button,#touchInteract{pointer-events:auto;touch-action:none}.dpad{text-align:center}.dpad button{background:#12251ece;border:1px solid #fff6;width:46px;height:42px;margin:2px}#touchInteract{background:#e8bf79;color:#17251f;font-weight:700}#error{display:none;position:absolute;inset:20%;background:#17251f;border-radius:10px;padding:20px;z-index:15}.danger{color:#f3ab90}.muted{color:var(--muted)}.version{font-size:12px;color:#9bb09f;margin-top:12px}
+@media(max-width:770px){.top{padding:10px;gap:6px}.name{font-size:21px;letter-spacing:1px}.subtitle{display:none}.brand>span{font-size:26px}.toolbar{gap:4px}.toolbar button{font-size:12px;padding:7px}.toolbar kbd{display:none}.time{top:57px;left:10px;padding:8px 9px}.time strong{font-size:13px}.time span{font-size:11px}#objective{top:57px;right:10px;width:185px;padding:8px 9px}#objective strong{font-size:13px}#objectiveText{font-size:11px}#objectiveProgress{font-size:10px}.bottom{left:10px;right:10px;bottom:10px;grid-template-columns:150px 1fr 99px;gap:6px}.vitals{padding:6px}.stat{grid-template-columns:50px 1fr 22px;font-size:10px;gap:3px;margin:5px 0}.stat b{font-size:9px}.footnote{font-size:8px}.slot{width:34px;height:38px}.slot em{font-size:16px}.slot span{font-size:9px}.control-hint,.map-legend{display:none}.navigation{padding:4px}#compass{font-size:9px}.hero-image{height:170px}.panel{padding:16px}.hero .hero-body{padding:10px 16px 18px}.panel h2{font-size:28px}#actionPrompt{top:calc(50% + 25px);gap:4px;padding:5px}#actionPrompt span{font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr}.slot:nth-child(n+4){display:none}}@media(pointer:coarse){#touch{display:flex}.control-hint{display:none}}
+
+/* Gear inventory: owned items are directly visible and distinct from uncrafted equipment. */
+.inventory-tabs{display:flex;gap:6px;margin:2px 0 10px;position:sticky;top:0;z-index:2;padding:5px 0;background:#17251f}
+.inventory-tabs button{flex:1;min-width:0;padding:10px 6px;font-weight:650;font-size:14px}
+.inventory-tabs button.selected{background:#d5b77c;color:#17251f;border-color:#d5b77c}
+.quick-use{display:flex;gap:6px;margin:0 0 15px}
+.quick-use button{flex:1;font-size:13px;padding:8px 4px;min-width:0}
+.gear-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:12px;background:#273c30;border-radius:7px;border:1px solid #60775d}
+.gear-summary strong{color:#dcd9b8;font-size:16px}.gear-summary span{font-size:13px;color:#c1cfc0}
+.gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gear-card{display:flex;align-items:flex-start;gap:10px;padding:11px;min-height:76px;border:1px solid #435b49;background:#22342a;border-radius:7px}
+.gear-card.gear-owned{border-color:#759677;background:#263f30}
+.gear-card.gear-missing{background:#1b2b23;border-style:dashed}
+.gear-icon{font-size:24px;line-height:1.3;flex:0 0 29px}
+.gear-info{display:flex;min-width:0;flex:1;flex-direction:column;gap:4px}
+.gear-info strong{font-size:15px;line-height:1.2;color:#eee8da}
+.gear-status{font-size:13px;color:#b5c4b6}.gear-owned .gear-status{font-weight:650;color:#c0dfb8}
+.gear-info small{font-size:13px;color:#bec9bb}
+.gear-condition{display:flex;align-items:center;gap:6px;font-size:12px;color:#e2e9df}
+.gear-condition .track{flex:1;min-width:10px;height:5px}
+.panel .gear-note{font-size:13px;margin:7px 0 10px;color:#b6c7b8}
+@media(max-width:450px){.gear-card{gap:6px;padding:8px}.gear-icon{font-size:20px;flex-basis:22px}.gear-info strong{font-size:14px}.gear-status{font-size:12px}}
+
+.hunt-options .action-row:disabled{opacity:1;background:#1c2b23;border:1px dashed #607061;cursor:not-allowed}
+.hunt-options .action-row:disabled strong{color:#b9c7b9}
+.hunt-options .action-row:disabled small{color:#e0bf91}
+.hunt-options .action-row:disabled .cost{color:#b1b9ab}
+
+.repair-row:disabled{opacity:.9;background:#1b2b23;border:1px dashed #526656;cursor:not-allowed}
+.repair-row:disabled small{color:#c5d2c4}
+
+#weaponView{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#weaponView[hidden],#weaponHud[hidden]{display:none}
+.weapon-aiming .reticle,.weapon-aiming #targetLabel{display:none}
+#weaponHud{position:absolute;z-index:3;left:50%;bottom:108px;transform:translateX(-50%);max-width:calc(100% - 30px);width:max-content;text-align:center;background:#15251fdf;border:1px solid #a5b9a05a;border-radius:8px;padding:7px 9px 6px;box-shadow:0 3px 18px #0003}
+#weaponReadout{font-size:13px;color:#f5e4c6;margin-bottom:5px;min-height:17px}
+.weapon-buttons{display:flex;gap:5px;justify-content:center}
+.weapon-buttons button{padding:6px 10px;font-size:12px;white-space:nowrap}
+.weapon-buttons button.selected{background:#c1a370;color:#17251f;border-color:#e8bf79;font-weight:700}
+#weaponFire:not(:disabled){background:#77513b;border-color:#d1a87a}
+#weaponHint{font-size:11px;color:#c2d0c4;margin-top:5px}
+.equip-buttons{display:flex;gap:8px;margin:8px 0}
+.equip-buttons button{flex:1}
+@media(max-width:650px){#weaponHud{bottom:166px;padding:5px;max-width:calc(100% - 16px)}.weapon-buttons{gap:3px}.weapon-buttons button{padding:6px 5px;font-size:11px}#weaponReadout{font-size:12px}#weaponHint{font-size:11px}}
+
+/* Living wilderness effects and fishing interaction. */
+.fish-scene{height:220px;position:relative;overflow:hidden;border-radius:9px;border:1px solid #8faab05b;background:radial-gradient(ellipse at 50% 14%,#a1c5c4 0%,transparent 30%),repeating-linear-gradient(170deg,#56818a 0 2px,#4a7784 4px 12px,#426b75 16px 24px);box-shadow:inset 0 0 45px #172e3999}
+.fish-shore{position:absolute;bottom:-25px;left:-8%;width:45%;height:85px;background:#656a4a;transform:rotate(17deg);border-radius:65% 60% 0 0;border-top:8px solid #a09074}
+.fish-scene.frozen{background:radial-gradient(ellipse at center,#1b4250 0 18%,#72949d 19% 21%,#ccdbe0 23% 40%,#9ab3bf 80%)}
+.fish-ripples{position:absolute;width:80px;height:29px;left:calc(50% - 40px);top:calc(50% - 12px);border:2px solid #c1e0e6a0;border-radius:50%;opacity:0}
+.fish-line{position:absolute;left:50%;top:0;width:1px;height:50%;background:#c8d5cf9a;opacity:0}
+.fish-float{position:absolute;left:calc(50% - 8px);top:calc(50% - 15px);width:16px;height:27px;background:linear-gradient(#efe7d6 0 48%,#cc5c49 49%);border-radius:48%;box-shadow:0 2px 5px #142c37;opacity:0}
+.fish-scene.waiting .fish-float,.fish-scene.bite .fish-float,.fish-scene.waiting .fish-line,.fish-scene.bite .fish-line,.fish-scene.waiting .fish-ripples,.fish-scene.bite .fish-ripples{opacity:1}
+.fish-scene.waiting .fish-float{animation:bob 1.7s ease-in-out infinite}.fish-scene.bite .fish-float{animation:bob .2s ease-in-out infinite}.fish-scene.bite .fish-ripples{animation:ripple .7s ease-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}@keyframes ripple{to{transform:scale(1.75);opacity:0}}
+#fishStatus{min-height:28px;color:#e8dabb;font-weight:650;font-size:18px}
+#fishReel:not(:disabled){background:#d6b476;color:#16221e;border-color:#f0d49d;font-weight:750}
+@media(prefers-reduced-motion:reduce){.fish-float,.fish-ripples{animation:none!important}}
+
+/* Regional chart and local camp inventory. */
+.regional-map{border:1px solid #758b70;border-radius:9px;overflow:hidden;background:#253c31;max-width:600px;margin:auto}
+#regionalCanvas{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
+.regional-legend{display:flex;gap:12px;flex-wrap:wrap;padding:9px 0;color:#d1d6c3;font-size:13px}
+.region-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.region-list>div{display:flex;flex-direction:column;gap:5px;padding:10px;border:1px solid #4b6551;border-radius:6px;background:#22352a}
+.region-list strong{font-size:15px;color:#ebd6ad}.region-list small,.region-list span{font-size:13px;color:#bdc9bb}
+.storage-list{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.storage-row,.loadout-row{display:grid;align-items:center;gap:8px;background:#22352a;border:1px solid #4b654f;border-radius:6px;padding:8px}
+.storage-row{grid-template-columns:minmax(120px,1fr) 70px 65px 65px}
+.loadout-row{grid-template-columns:minmax(120px,1fr) 105px 90px}
+.storage-row div{display:flex;flex-direction:column;gap:4px}.storage-row small,.loadout-row span{font-size:12px;color:#bfcdbd}
+.storage-row input,.loadout-row input{min-width:0;width:100%;padding:8px 5px;color:#f1e7d4;background:#14251e;border:1px solid #57725e;border-radius:5px;font:inherit;box-sizing:border-box}
+.storage-row button{padding:8px 3px;font-size:13px}
+#jumpBtn{align-self:center;min-width:55px}
+@media(max-width:520px){.region-list{grid-template-columns:1fr}.storage-row{grid-template-columns:minmax(100px,1fr) 53px 53px 53px;gap:4px;padding:6px}.loadout-row{grid-template-columns:minmax(100px,1fr) 85px 66px}.storage-row b,.loadout-row label{font-size:13px}.toolbar{gap:3px}.toolbar button{padding:7px 6px}.toolbar kbd{display:none}}
+/* First-person task view: the living game world remains behind the hand tools. */
+#workStage[hidden]{display:none}
+#workStage{position:absolute;inset:0;z-index:12;display:flex;align-items:flex-end;justify-content:center;isolation:isolate;pointer-events:auto;background:radial-gradient(ellipse at 50% 48%,transparent 36%,#14201955 100%)}
+#workCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.working .top,.working .time,.working #objective,.working .center,.working .bottom,.working #weaponHud,.working #touch,.working #actionPrompt{visibility:hidden}
+.work-status{z-index:1;background:#17251ff0;border:1px solid #b2bda46b;border-radius:8px;width:min(560px,calc(100% - 28px));padding:16px;box-shadow:0 8px 30px #0005;margin:0 0 max(24px,env(safe-area-inset-bottom));display:grid;gap:11px}
+.work-copy{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.work-copy strong{font-size:20px;display:block;font-family:inherit;color:var(--ink)}
+#workPhase{display:block;margin-top:4px;color:var(--muted);font-size:14px}
+#workCost{color:var(--gold);font-size:12px;text-align:right;max-width:42%}
+#workProgress{width:100%;height:8px;appearance:none;border:0;border-radius:8px;background:#33463b;overflow:hidden}
+#workProgress::-webkit-progress-bar{background:#33463b;border-radius:8px}
+#workProgress::-webkit-progress-value{background:var(--gold);border-radius:8px}
+#workProgress::-moz-progress-bar{background:var(--gold)}
+#workSkip{justify-self:end;font-size:14px}
+@media(max-height:550px){.work-status{padding:10px;gap:7px;margin-bottom:10px}.work-copy strong{font-size:16px}}
+#daylight{color:#f0d6a2;font-variant-numeric:tabular-nums}
+.delivery-extra{display:block;font-size:12px;font-weight:400;color:var(--gold);margin-top:3px}
+.auto-delivery{display:flex;align-items:flex-start;gap:10px;background:#263b30;border:1px solid #a9c2a14a;padding:12px;border-radius:6px;font-size:14px;line-height:1.45}
+.auto-delivery input{width:18px;height:18px;flex-shrink:0;accent-color:var(--gold);margin-top:2px}
+.delivery-summary{color:var(--gold);font-size:14px}
+#flashlightBtn.lit{background:#e9c787;color:#253025;border-color:#f6deab;font-weight:750;box-shadow:0 0 14px #e9c78733}
+#flashlightBtn.lit kbd{color:#253025;border-color:#62533788}
+@media(max-width:520px){#flashlightBtn{font-size:11px}.toolbar button{padding:6px 5px}.top .name{font-size:16px}.top .brand>span{font-size:21px}}
+
+.condition-status{font-size:11px;color:#f1c79c;line-height:1.3;margin:4px 0;max-width:240px}.condition-status[hidden]{display:none}
+
+.remote-camp-actions .action-row:disabled{opacity:1;background:#1c2b23;border:1px dashed #607061;cursor:not-allowed}.remote-camp-actions .action-row:disabled strong{color:#c3c9bf}.remote-camp-actions .action-row:disabled small{color:#e0bf91}.remote-camp-actions .action-row:disabled .cost{color:#b1b9ab}
+/* Field loads and pack controls */
+#haulStatus{margin:9px 0 5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:12px;font-variant-numeric:tabular-nums;position:relative;padding-bottom:8px;color:#e8e8d6}
+#haulStatus:after,#haulStatus i{content:"";position:absolute;height:4px;bottom:0;left:0;right:0;border-radius:5px;background:#ffffff20}
+#haulStatus i{right:auto;z-index:1}
+#haulStatus b{color:#e7cca0}
+.haul-card,.haul-site{border:1px solid #92825a80;border-radius:8px;padding:12px 14px;background:#2a352b;margin:10px 0;font-size:14px}
+.haul-card>div,.haul-site{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.haul-card b,.haul-site strong{color:var(--gold);font-weight:600}
+.haul-card small,.haul-site small,.item small{display:block;line-height:1.4;color:#c2cfc3;font-size:12px;margin-top:4px}
+.haul-card .haul-warning{color:#ffc89b}
+.haul-buttons{margin:9px 0 6px}
+.haul-buttons button,.haul-site button,.stash-all{padding:7px 12px;background:#374a3b;border:1px solid #758e75;border-radius:6px;font-size:13px}
+.haul-buttons button{flex:1 1 auto}
+.stash-all{padding:5px 8px;margin-top:6px;font-size:12px}
+@media(max-width:850px){#haulStatus{font-size:10px}.haul-card,.haul-site{padding:10px;font-size:13px}.haul-card small{font-size:11px}}
+.load-preview{position:sticky;top:0;z-index:1;background:#28382e;box-shadow:0 3px 12px #101c1677}.load-preview small{font-size:14px}.haul-card .haul-buttons button,.haul-site button{font-size:14px}
+/* Eli's weekly orders. The sale controls sit above his usual trade list. */
+.meat-market{margin:12px 0 18px;padding:16px;border:1px solid #877954;border-radius:8px;background:linear-gradient(115deg,#293e32,#213329);font-variant-numeric:tabular-nums}
+.meat-market header,.meat-row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.meat-market header{color:#efd298;flex-wrap:wrap;margin-bottom:12px}
+.meat-market header strong{font-size:14px;letter-spacing:.1em}
+.meat-market small,.meat-packing small{display:block;font-size:13px;line-height:1.4;color:#c1cfbf}
+.meat-market>small{padding-top:11px;border-top:1px solid #8ca69645}
+.meat-row{padding:13px 0;border-top:1px solid #8ca69645;flex-wrap:wrap}
+.meat-row strong{font-size:16px;color:#fff5da}
+.meat-row small{margin-top:4px}
+.meat-input{display:grid;grid-template-columns:66px auto minmax(102px,1fr);gap:6px}
+.meat-input input,.meat-input button{font-size:14px;min-height:40px;padding:7px}
+.meat-input input{min-width:0;background:#14251e;border:1px solid #73937b;border-radius:5px;color:var(--ink);text-align:center;font-variant-numeric:tabular-nums}
+.meat-input button:disabled{opacity:.62}
+.meat-packing{padding:10px 0 3px;margin:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meat-packing>strong,.harvest-expiry{color:#ffcf89}
+.harvest-expiry{display:inline-block;margin:8px 0 4px;font-weight:700}
+@media(max-width:615px){.meat-input{width:100%;grid-template-columns:minmax(64px,1fr) 67px minmax(102px,1.3fr)}.meat-market{padding:12px}}
+/* Keep the hands and tools in view. The notches correspond to the three phases. */
+.work-status{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 6px;padding:16px 18px;gap:14px 18px;width:min(690px,calc(100% - 28px));background:linear-gradient(102deg,#11231eee,#192b25fa);border-color:#b9bb9280;box-shadow:0 8px 22px #131b1880}
+.work-copy{grid-column:1;gap:14px;justify-content:start}
+.work-copy>div{min-width:0}
+.work-copy strong{line-height:1.15;font-size:18px}
+#workStep{font-size:14px;font-weight:700;white-space:nowrap;color:var(--gold);border-right:1px solid #99ab9165;padding:7px 13px 7px 0;font-variant-numeric:tabular-nums}
+#workCost{margin-left:auto;max-width:36%;font-size:13px;line-height:1.25}
+#workPhase{color:#d1dbcd;line-height:1.25}
+#workSkip{grid-row:1;grid-column:2;align-self:center;white-space:nowrap}
+.work-meter{position:relative;grid-row:2;grid-column:1/-1;line-height:0}
+#workProgress{height:6px}
+.work-meter i{position:absolute;top:0;bottom:0;width:4px;background:#192b25;left:33.33%}
+.work-meter i+i{left:66.67%}
+#workStage[data-phase="3"] #workProgress::-webkit-progress-value{background:#afd2a5}
+#workStage[data-phase="3"] #workStep{color:#afd2a5}
+@media(max-width:660px),(max-height:570px){
+ .work-status{padding:11px 13px;gap:9px;margin-bottom:max(10px,env(safe-area-inset-bottom))}
+ .work-copy{gap:9px}.work-copy strong{font-size:16px}
+ #workStep{padding-right:8px}#workSkip{font-size:13px;padding:9px}#workSkip kbd{display:none}
+ #workCost{display:none}#workPhase{font-size:13px}
+}
+@media(max-width:420px){#workStep{display:none}}
+
+/* Arrival at a shelter */
+.panel.cargo-window{width:min(530px,100%);background:#16251ffb;border-color:#84978688}
+.cargo-window h2{line-height:1.14;margin-bottom:12px}
+.cargo-list{display:grid;gap:7px;margin:16px 0 20px}
+.cargo-row{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:12px;padding:13px 14px;background:#122019;border:1px solid var(--line);border-radius:7px;cursor:pointer}
+.cargo-row:has(:checked){background:#2a3b30;border-color:#d6c59575}
+.cargo-row:hover,.cargo-row:focus-within{border-color:var(--gold)}
+.cargo-row input{margin:0;accent-color:var(--gold);width:17px;height:17px;cursor:pointer}
+.cargo-row small{display:block;font-size:13px;color:#c7d2c6;line-height:1.45;margin-top:3px}
+.cargo-row b{color:var(--gold);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cargo-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cargo-choices button{font-weight:700;min-height:46px}
+.cargo-window .cargo-foot{color:var(--muted);font-size:13px;margin:14px 0 0}
+.cargo-open{display:block;width:100%;margin:10px 0 12px;color:var(--gold);font-weight:700}
+#game.weapon-aiming #world{cursor:none}
+#actionPrompt{max-width:calc(100% - 24px)}
+#actionTarget{white-space:normal;line-height:1.2}
+@media(max-width:520px){
+ .cargo-row{gap:9px;padding:10px}
+ .cargo-row small{font-size:12px}
+ .cargo-choices button{padding:9px 5px;font-size:14px}
+}
+
+/* A pocket cookbook, shared by campfires and woodstoves. */
+.open-recipes{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;margin:10px 0 12px;padding:11px 14px;background:#304636;border-color:#adc99577}
+.open-recipes span{font-size:16px;font-weight:700;color:var(--ink)}
+.open-recipes small{color:#e6ca91;font-size:14px;text-align:right}
+.item .fish-count,.storage-row .fish-count{color:#a6d0da;font-size:13px;display:block}
+.panel.cookbook{width:min(808px,100%);background:#16261f;isolation:isolate}
+.cookbook .panel-header h2{margin:4px 0 6px;line-height:1.1}
+.recipe-toolbar,.veg-rations,.add-spices{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.recipe-toolbar{font-size:14px;color:#b8c8ba;border-bottom:1px solid var(--line);padding:6px 0 12px}
+.recipe-toolbar b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.recipe-toolbar button{padding:7px 10px}
+.meal-note{background:#324d38;border-left:3px solid #aecb91;font-size:14px;padding:9px 12px;margin-top:12px}
+.recipe-book{display:grid;grid-template-columns:minmax(210px,35%) 1fr;gap:17px;margin:15px 0}
+.dish-list{display:flex;flex-direction:column;gap:5px}
+.dish-list button{display:flex;align-items:center;gap:11px;text-align:left;padding:7px 10px;flex:1;border:1px solid transparent;background:#20332a;font-size:15px;line-height:1.3;font-weight:700}
+.dish-list button:hover{background:#32493b}
+.dish-list button[aria-pressed=true]{background:#3b4934;border-color:#e1bd78;box-shadow:inset 3px 0 #e1bd78}
+.dish-list small,.veg-rations small{display:block;margin-top:3px;color:#b4c4b7;font-weight:400;font-size:13px;line-height:1.4}
+.dish-list .on-hand{color:#bde7aa}
+.dish-art{display:block;flex:0 0 auto;width:45px;height:auto}
+.recipe-page{display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:8px;border:1px solid #65765d7a;background:#21342a}
+.dish-hero{display:flex;align-items:center;gap:13px;padding:10px 17px;background:radial-gradient(ellipse at 22% 50%,#645338,#3c3d2d 39%,#273b2e 95%);border-bottom:1px solid var(--line)}
+.dish-hero .dish-art{width:40%;max-width:154px;filter:drop-shadow(2px 6px 6px #0004)}
+.dish-hero h3{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(23px,3vw,30px);line-height:1.12;margin:4px 0 6px}
+.dish-hero small{color:#d2daca;font-size:14px}
+.dish-benefits{display:flex;text-align:center;padding:12px 4px;background:#1b2c23}
+.dish-benefits div{flex:1;border-right:1px solid var(--line)}
+.dish-benefits div:last-child{border-right:0}
+.dish-benefits b{font-size:18px;font-variant-numeric:tabular-nums;color:#eed398}
+.dish-benefits small{display:block;color:#ccdacd;font-size:13px}
+.dish-needs{padding:0;margin:6px 16px;list-style:none;font-size:14px}
+.dish-needs li{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
+.dish-needs b{font-size:13px;color:#b4d7ae;text-align:right}
+.dish-needs .short b{color:#f3b68c}
+.add-spices{margin:5px 16px;padding:8px 10px;font-size:14px;font-weight:650;background:#2a4033}
+.add-spices:disabled{opacity:1;color:#c3d0c0;background:transparent;border-style:dashed}
+.add-spices[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.add-spices small{font-size:13px;font-weight:400}
+.recipe-tip{color:#c7d4c7;font-size:13px;line-height:1.45;padding:4px 16px 12px}
+.meal-controls{margin-top:auto;padding:0 16px 15px}
+.meal-controls button{width:100%;padding:11px;font-size:16px}
+.meal-controls button:disabled{opacity:1;background:#35493a;color:#bbc7bc;border-color:#60725e}
+.veg-rations{padding-top:12px;border-top:1px solid var(--line)}
+.veg-rations button{flex:none;font-size:14px}
+.veg-rations button:disabled{opacity:.72}
+@media(max-width:680px){
+ .recipe-toolbar span{display:none}
+ .recipe-book{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+ .dish-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .dish-list button{gap:5px;padding:6px;font-size:13px}
+ .dish-list .dish-art{width:30px}
+ .dish-list small{font-size:11px;line-height:1.2}
+ .dish-hero{padding:7px 10px}
+ .dish-hero .dish-art{width:32%}
+ .dish-hero .eyebrow{font-size:10px}
+ .dish-benefits{padding:8px 3px}
+ .dish-benefits small{font-size:12px}
+ .veg-rations{align-items:start;flex-wrap:wrap}
+ .add-spices,.dish-needs{margin-left:10px;margin-right:10px}
+ .meal-controls,.recipe-tip{padding-left:10px;padding-right:10px}
+}
+
+/* Local food and kitchen */
+.food-back{margin-top:12px}
+.provisions-summary ~ .action-list .cost{max-width:145px;text-wrap:balance}
+@media(max-width:510px){.provisions-summary ~ .action-list .cost{max-width:85px}}
+.local-provisions{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:11px 14px;background:#3a3629;border-color:#ddbd786b}
+.local-provisions span:last-child{text-align:right}
+.local-provisions strong,.local-provisions small{display:block}
+.local-provisions strong{font-size:16px;font-weight:700}
+.local-provisions span:last-child strong{color:#f4d49e}
+.local-provisions small,.panel .food-note{font-size:14px;margin:3px 0 0;color:#d6d7c9;line-height:1.4}
+.local-provisions:hover,.local-provisions:focus-visible{background:#52482e}
+.provisions-summary{padding:12px 14px;margin:8px 0 10px;border:1px solid #b1bd946e;border-radius:8px;background:#213429;font-size:14px;font-variant-numeric:tabular-nums}
+.provisions-summary>div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;color:#c3d2c4}
+.provisions-summary strong{font-size:17px;color:var(--ink)}
+.provisions-summary div:first-child span{color:#f3ce92}
+.provisions-summary table{border-collapse:collapse;width:100%;margin:9px 0}
+.provisions-summary th,.provisions-summary td{padding:5px 3px;text-align:right;border-bottom:1px solid var(--line)}
+.provisions-summary th{text-align:right;font-weight:500;color:#c3d2c4}
+.provisions-summary th:first-child{text-align:left;padding-left:0}
+.provisions-summary td{font-size:16px;font-weight:600}
+.provisions-summary td:nth-child(2){color:#f6d49f}
+.provisions-summary .protected,.item .cached{color:#b3deb4}
+.panel .food-note{margin:0 0 9px}
+.slot.locally-stocked{width:auto;min-width:57px;padding-inline:5px}
+.slot.locally-stocked span{color:#b3deb4;font-weight:700}
+@media(max-width:600px){
+ .local-provisions{padding:9px;gap:5px}
+ .local-provisions small,.local-provisions strong,.provisions-summary,.provisions-summary td{font-size:13px}
+ .provisions-summary{padding:9px}
+ .provisions-summary strong{font-size:15px}
+ .provisions-summary th{font-size:12px}
+ .slot.locally-stocked{min-width:34px;padding-inline:3px}
+}
+/* Smoker timers, also visible on the trail. */
+#smokerHUD{color:#ffdc96;font-weight:600;font-variant-numeric:tabular-nums}
+#smokerHUD[hidden]{display:none}
+.smoke-progress{background:linear-gradient(105deg,#382e22,#293326);border:1px solid #cb9b5c80;border-radius:8px;padding:12px 14px;margin:10px 0;font-variant-numeric:tabular-nums}
+.smoke-progress>div{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.smoke-progress b{color:#ffcf83;font-size:15px}
+.smoke-progress strong{font-size:16px}
+.smoke-progress span{color:#dfdbca;font-size:14px}
+.smoke-progress progress{margin:9px 0;display:block;width:100%;height:6px;border-radius:4px;border:0;overflow:hidden;background:#121f19;accent-color:#e9ae55}
+.smoke-progress progress::-webkit-progress-bar{background:#121f19}
+.smoke-progress progress::-webkit-progress-value{background:linear-gradient(90deg,#c67442,#f4c370)}
+.smoke-progress progress::-moz-progress-bar{background:#f4c370}
+
+/* Field controls are also available from inventory at small screen sizes. */
+#trailBtn{color:#f4da9f}
+#fireHUD,#plantHUD{font-weight:600;color:#ffd297;font-size:14px}
+#plantHUD{color:#c3eaaa}
+#fireHUD[hidden],#plantHUD[hidden]{display:none}
+.trail-tabs,.trail-quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 13px}
+.trail-tabs button,.trail-quick button{font-size:15px;font-weight:650;min-height:40px}
+.trail-tabs button[aria-pressed=true]{background:#3b4934;border-color:var(--gold);color:#ffe3b3}
+.trail-info{padding:14px 16px;background:linear-gradient(124deg,#432e1f,#2b382e);border:1px solid #b0845687;border-radius:9px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-variant-numeric:tabular-nums}
+.trail-info strong{font-size:20px;color:#ffd598;margin-right:auto}
+.trail-info div{width:100%;line-height:1.55;font-size:15px}
+.plant-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.plant-row{font-size:14px;line-height:1.4;background:#20342a;color:#b2c3b6;border-radius:9px;border:1px solid #98b99c4d;padding:13px 15px}
+.plant-row div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-bottom:6px}
+.plant-row div strong{font-size:17px;color:var(--ink);margin-right:auto}
+.plant-row .ripe{color:#ffcf84}
+.plant-row p{color:#d0dbcf;margin:7px 0;font-size:15px}
+.plant-row button{font-size:14px;color:#f4e8c1;padding:7px 11px;background:#40533f;margin:5px 3px 0 0}
+.dish-list{position:relative;max-height:475px;overflow-y:auto;scrollbar-color:#9da88a #22342c;scrollbar-width:thin}
+.dish-list button{flex:none}
+@media(max-width:965px){.toolbar kbd{display:none}.toolbar{gap:4px}.toolbar button{padding:8px 7px}.name{font-size:22px}}
+@media(max-width:680px){.plant-grid{grid-template-columns:1fr}.dish-list{max-height:168px}.top .brand{display:none}.top{justify-content:flex-end}.toolbar{width:100%;justify-content:space-between}.toolbar button{font-size:12px}.time{max-width:49%}#fireHUD,#plantHUD{font-size:12px}}
+@media(max-width:390px){.top{padding:8px 4px}.toolbar button,#flashlightBtn{padding-inline:4px;font-size:11px}}
+#actionPrompt.trail-object{top:calc(50% - 123px)}
+@media(max-height:560px){#actionPrompt.trail-object{top:calc(50% - 90px)}}
+
+/* First-person fishing controls */
+#rodStatus{display:grid;grid-template-columns:auto minmax(120px,1fr);align-items:center;gap:6px 9px;text-align:left;margin-top:7px;border-top:1px solid #a3ba9b40;padding-top:6px}
+#rodStatus[hidden],#rodMeters[hidden]{display:none}
+#rodTackle{font-size:12px;padding:6px 9px;color:#ebd6ad}
+#rodNote{font-size:12px;line-height:1.35;max-width:340px;color:#d5e0d4}
+#rodMeters{grid-column:1/-1;display:grid;grid-template-columns:120px minmax(110px,1fr);gap:4px 9px;align-items:center;font-size:12px;color:#dde8df}
+.rod-meter{height:9px;background:#14251d;border:1px solid #8eae9870;border-radius:6px;overflow:hidden}
+.rod-meter i{display:block;height:100%;background:#9ecaa2;transition:width .10s linear}
+#landProgress{background:#d5bc82}
+#lineTension.danger{background:#e57e68}
+#lineTension.slack{background:#e5c786}
+@media(max-width:650px){#rodStatus{grid-template-columns:auto minmax(90px,1fr)}#rodMeters{grid-template-columns:105px minmax(80px,1fr)}#rodNote{max-width:230px;font-size:11px}}
+
+/* Fishing equipment is actual pack stock. Compact rows keep five tackle types
+   legible without turning the inventory into a second shop. */
+.tackle-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:10px}
+.tackle-card{display:flex;align-items:center;gap:10px;background:#1b2d28;border:1px solid #496353;border-radius:8px;padding:10px 9px}
+.tackle-card>div{flex:1;min-width:0}
+.tackle-card strong{font-size:14px;display:block;color:#f1eee3}
+.tackle-card small{display:block;color:#b7c8bd;font-size:13px;line-height:1.32;margin-top:3px}
+.tackle-weight{font-size:12px;color:#a5b8ac;white-space:nowrap}
+.tackle-swatch{position:relative;display:block;flex:0 0 31px;height:38px;overflow:hidden;background:#15221e;border-radius:5px}
+.tackle-swatch:after{content:"";position:absolute;left:16px;top:23px;width:7px;height:7px;border:1px solid #c0c8bd;border-top:0;border-right:0;border-radius:0 0 0 80%;transform:rotate(-25deg)}
+.tackle-swatch i{position:absolute;left:12px;top:5px;width:8px;height:20px;border-radius:50%;background:linear-gradient(90deg,#9b4826,#efae64,#f6e6ca,#ad593c)}
+.tackle-swatch.spinner i,.tackle-swatch.spoon i{left:10px;width:11px;background:linear-gradient(100deg,#647e86,#d1e2dc 32%,#f5edc7 58%,#877349);transform:rotate(18deg);border-radius:55% 42% 48% 45%}
+.tackle-swatch.spoon i{background:linear-gradient(100deg,#806040,#ffbf7b 34%,#f8e8b0 49%,#ba7547 85%);transform:rotate(-19deg);width:12px}
+.tackle-swatch.fly i,.tackle-swatch.jig i{left:10px;width:12px;height:23px;background:linear-gradient(#bc945f 0 36%,transparent 36%),repeating-linear-gradient(113deg,#c3b08b 0 2px,#695840 3px 4px,transparent 5px 6px);clip-path:polygon(35% 0,70% 0,84% 34%,100% 100%,45% 79%,0 100%,16% 37%)}
+.tackle-swatch.jig i{background:linear-gradient(#fca9bc 0 32%,transparent 32%),repeating-linear-gradient(100deg,#b75b7b 0 2px,#f2a2af 3px 4px,transparent 5px 6px)}
+#binocularShade{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 37% 43% at 50% 50%,transparent 91%,rgba(12,19,18,.75) 96%,#09110f 100%);box-shadow:inset 0 0 65px #07100d}
+#binocularShade[hidden]{display:none}
+#binocularShade span{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);font:bold 13px system-ui;color:#cbd9c7;letter-spacing:2px;text-shadow:0 1px 3px #000}
+#binocularBtn[aria-pressed=true]{border-color:#e1c58d;background:#4a5940}
+.siteplan38{position:relative;aspect-ratio:1;background:linear-gradient(125deg,#243b30,#152b25);border:1px solid #7c9278;border-radius:9px;overflow:hidden;margin:12px auto;max-width:580px;background-image:linear-gradient(#c4d8b011 1px,transparent 1px),linear-gradient(90deg,#c4d8b011 1px,transparent 1px);background-size:5% 5%}.lot38{position:absolute;display:grid;place-items:center;text-align:center;border:1px solid #e2c797;color:#fff4d7;font-size:9px;line-height:1;overflow:hidden;background:#65543a;z-index:2}.lot38.reserved38{background:#756d4c35;border-style:dashed;color:#d9d7b9}.lot38.preview38{border:2px solid #b2f4af;background:#66bf6d66;z-index:4;color:#fff}.lot38.invalid38{border:2px solid #ff9891;background:#bc393966;z-index:4}.tree38{position:absolute;width:4px;height:4px;border-radius:50%;background:#80a26b}.layout-tabs38{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.layout-tabs38 button{font-size:13px;flex:1 0 auto}
+.creek38{position:absolute;width:7.9%;height:3%;background:#426a78aa;z-index:0}
+
+/* v40 display and portable saves */
+#game.pointer-locked40 #world{cursor:none}#lockHint40{position:absolute;z-index:8;left:50%;top:calc(50% + 36px);transform:translateX(-50%);background:#17251fe8;color:#f7f1de;border:1px solid #e8bf79;border-radius:7px;padding:10px 14px;font-weight:600}#lockHint40[hidden]{display:none}#game:fullscreen{width:100vw;height:100vh}#sensitivity40{display:block;width:100%;margin:12px 0 18px;accent-color:#d7b779}#importFile40{display:block;width:100%;margin:10px 0;color:#f7f1de;font:inherit}#importFile40::file-selector-button{font:inherit;background:#354b3c;color:#f7f1de;border:1px solid #91a39980;border-radius:4px;padding:8px 10px;margin-right:10px}

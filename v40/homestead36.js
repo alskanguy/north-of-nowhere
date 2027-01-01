@@ -13,7 +13,7 @@ function birchSeason(state=s){return state.season===3&&state.day%30>=3&&state.da
 function birchYield(t,state=s){let tap=state.birchTaps[t.id];return tap&&birchSeason(state)&&!state.felled[t.id]&&tap.year===Math.floor(state.day/120)?Math.min(8,Math.max(0,Math.floor((state.day*24+state.hour-tap.at)/3))):0}
 function treeSpringActions(t){
  let a=[],standing=()=>!s.felled[t.id]&&dist(t,cam)<=5.3;
- if(t.name==='Spruce'&&wildSeason('tips')){let p=forageBeds.find(p=>p.tree===t);if(p)a.push(harvestWild(p))}
+ if(t.name==='Spruce'&&wildSeason('tips')){let p=forageBeds.find(p=>p.kind==='tips'&&p.tree?.id===t.id);if(p)a.push(harvestWild(p))}
  if(t.name==='Birch'){
   let tap=()=>s.birchTaps[t.id],ready=()=>standing()&&birchSeason();
   if(birchSeason()||tap()){

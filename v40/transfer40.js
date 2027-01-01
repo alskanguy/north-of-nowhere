@@ -11,7 +11,7 @@ function validateSave40(v){
  for(let k of ['x','z','yaw','pitch'])if(!Number.isFinite(v.cam[k]))throw Error('The saved player position is invalid.');
  if(Math.abs(v.cam.x)>1000||Math.abs(v.cam.z)>1000)throw Error('The saved player position is outside the wilderness.');
  for(let k of ['hp','hunger','thirst','stamina','warm'])if(!Number.isFinite(v[k])||v[k]<0||v[k]>100)throw Error('The saved player condition is invalid.');
- for(let k of ['gear','wear','carcasses','felled','used','projects','improvements','remoteCamps','homeStock','layout38','lights38','fieldLoads','riverDocks39','riverLandings39','canoe','otherCanoe39'])if(v[k]!=null&&!object40(v[k]))throw Error('Invalid save section: '+k+'.');
+ for(let k of ['gear','wear','carcasses','felled','used','projects','improvements','remoteCamps','homeStock','layout38','lights38','fieldLoads','riverDocks39','riverLandings39','canoe','otherCanoe39','netSets41'])if(v[k]!=null&&!object40(v[k]))throw Error('Invalid save section: '+k+'.');
  for(let k of ['log','drying','trailFires'])if(v[k]!==undefined&&!Array.isArray(v[k]))throw Error('Invalid save section: '+k+'.');
  for(let k of Object.keys(v.skills))if(!Number.isFinite(v.skills[k])||v.skills[k]<0)throw Error('Invalid skill value.');
  // Keep the exact data, including all nested inventories and tagged cargo.
@@ -24,7 +24,7 @@ function decodeTransfer40(raw){
  // Old standalone raw v1 saves are also valid.
  return validateSave40(v);
 }
-function encodeTransfer40(v){return JSON.stringify({format:transferFormat40,schema:1,gameVersion:40,exportedAt:new Date().toISOString(),save:validateSave40(v)},null,2)}
+function encodeTransfer40(v){return JSON.stringify({format:transferFormat40,schema:1,gameVersion:41,exportedAt:new Date().toISOString(),save:validateSave40(v)},null,2)}
 function saveSnapshot40(){syncStorage(true);return {...s,cam:{x:cam.x,z:cam.z,yaw:cam.yaw,pitch:cam.pitch}}}
 function exportTransfer40(backup=false){
  try{

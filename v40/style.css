@@ -355,3 +355,5 @@
 
 /* v40 display and portable saves */
 #game.pointer-locked40 #world{cursor:none}#lockHint40{position:absolute;z-index:8;left:50%;top:calc(50% + 36px);transform:translateX(-50%);background:#17251fe8;color:#f7f1de;border:1px solid #e8bf79;border-radius:7px;padding:10px 14px;font-weight:600}#lockHint40[hidden]{display:none}#game:fullscreen{width:100vw;height:100vh}#sensitivity40{display:block;width:100%;margin:12px 0 18px;accent-color:#d7b779}#importFile40{display:block;width:100%;margin:10px 0;color:#f7f1de;font:inherit}#importFile40::file-selector-button{font:inherit;background:#354b3c;color:#f7f1de;border:1px solid #91a39980;border-radius:4px;padding:8px 10px;margin-right:10px}
+
+.tackle-swatch.snag i{left:12px;width:7px;height:19px;background:linear-gradient(90deg,#63747b,#d0dde0 45%,#75898c);border-radius:48% 48% 22% 22%}.tackle-swatch.snag:before{content:'';position:absolute;left:7px;top:23px;width:15px;height:8px;border:1.5px solid #cbd4d0;border-top:0;border-radius:1px 1px 8px 8px}.tackle-swatch.snag:after{left:15px;top:23px;transform:rotate(20deg)}

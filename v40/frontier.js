@@ -281,5 +281,5 @@ function fishingFrame(now){
 }
 function reelFishing(now=performance.now()){
  let f=fishing;if(mode!=='fishing'||!f||f.stage!=='bite'||now>f.until)return;
- let old=carrySnapshot(),caught=fishCatch(f.species),n=s.season===2?1:caught.n;addFish(s,caught.tag,n);s.fishRecord[f.species]=(s.fishRecord[f.species]||0)+1;xp('Fishing',23);f.stage='result';f.message='Landed a '+f.species+' · '+caught.weight+' lb · '+n+' portions for the skillet.';if(f.fly&&s.flies>0&&Math.random()<.08){s.flies--;f.message+=' Fly damaged.'}f.message+=storeOverflow(old);journal(f.message);save();renderFishing();
+ let old=carrySnapshot(),caught=fishCatch(f.species),n=s.season===2?1:caught.n;receiveCatch41({...caught,n});s.fishRecord[f.species]=(s.fishRecord[f.species]||0)+1;xp('Fishing',23);f.stage='result';f.message='Landed a '+f.species+' · '+caught.weight+' lb · '+n+' portions for the skillet.';if(f.fly&&s.flies>0&&Math.random()<.08){s.flies--;f.message+=' Fly damaged.'}f.message+=storeOverflow(old);journal(f.message);save();renderFishing();
 }

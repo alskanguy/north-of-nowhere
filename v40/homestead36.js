@@ -1,8 +1,8 @@
 /* Spring harvests, lumber, and an independent lake canoe. */
 'use strict';
-const extraStockWeights={boards:220,beams:650,posts:350,sawdust:15,sap:105,syrup:8,oil:3,herbs:1};
-const extraLabels={boards:'Boards',beams:'Beams',posts:'Posts',sawdust:'Sawdust',sap:'Birch sap (pints)',syrup:'Birch syrup (servings)',oil:'Cooking oil',herbs:'Dried herbs'};
-const extraIcons={boards:'🪵',beams:'🪵',posts:'🪵',sawdust:'🪵',sap:'🪣',syrup:'🍯',oil:'🫗',herbs:'🌿'};
+const extraStockWeights={boards:220,beams:650,posts:350,sawdust:15,sap:105,syrup:8,oil:3,herbs:1,gillNets:500,salt:12,wholeSalmon:300,wholeTrout:300};
+const extraLabels={boards:'Boards',beams:'Beams',posts:'Posts',sawdust:'Sawdust',sap:'Birch sap (pints)',syrup:'Birch syrup (servings)',oil:'Cooking oil',herbs:'Dried herbs',gillNets:'Gill nets',salt:'Salt (portions)',wholeSalmon:'Whole salmon (yield portions)',wholeTrout:'Whole trout (yield portions)'};
+const extraIcons={boards:'🪵',beams:'🪵',posts:'🪵',sawdust:'🪵',sap:'🪣',syrup:'🍯',oil:'🫗',herbs:'🌿',gillNets:'🛟',salt:'🧂',wholeSalmon:'🐟',wholeTrout:'🐟'};
 function homestead36Defaults(){return {birchTaps:{},tapKits:0,sawmill:false,canoe:{x:110,z:-55,aboard:false,cargo:{},heading:0}}}
 function repairHomestead36(state){
  state.birchTaps=state.birchTaps&&typeof state.birchTaps==='object'?state.birchTaps:{};
@@ -41,7 +41,7 @@ function drawSpringStructures(m,state){
  for(let t of world.trees){if(!state.birchTaps[t.id]||state.felled[t.id])continue;let y=height(t.x,t.z);m.beam([t.x,y+1.05,t.z],[t.x+.32,y+.93,t.z],.035,color('a6a9a1'),6);m.cone(t.x+.36,y+.49,t.z,.18,.23,.35,color('87918d'),10,7);m.cone(t.x+.36,y+.84,t.z,.24,.24,.04,color('394846'),10,7)}
 
 }
-const canoeCargoKeys=['food','fresh','wood','logs','sup','stone','stick','boards','beams','posts','sawdust','sap','flour','spices','oil','herbs','syrup','water','hide','rawHide','rawPelt','pelt','seeds','potatoes','carrots','onions','peas','chives','shoots','tips','blueberries','cranberries','traps','feathers','flies'];
+const canoeCargoKeys=['food','fresh','wood','logs','sup','stone','stick','boards','beams','posts','sawdust','sap','flour','spices','oil','herbs','syrup','water','hide','rawHide','rawPelt','pelt','seeds','potatoes','carrots','onions','peas','chives','shoots','tips','blueberries','cranberries','traps','feathers','flies','gillNets','salt','wholeSalmon','wholeTrout'];
 function canoeMass(b=s.canoe){return canoeCargoKeys.reduce((n,k)=>n+stockCount(b.cargo?.[k])*packUnits[k],0)+boatGameMass39(b)}
 function canoeTarget(){return boatTarget39(s.canoe)}
 function canoeShore(b=s.canoe){
@@ -70,7 +70,7 @@ function canoeActions(t){
  let near=()=>boatNear39(b),capacity=boatCargoCap39(b),cap=lb(capacity),isRiver=boatId39(b)==='river',actions=[
  action('Board canoe',isRiver?'Paddle the creek with WASD. Press E to land, manage freight or follow the river to a camp.':'Paddle Willow Lake with WASD. Press E for cargo or to land; fish using your rod.','Open-water season',()=>near()&&!s.canoe.aboard&&!b.aboard&&s.season!==2&&!towing(),()=>{if(!canoeBoard(b))return 'Cannot launch here.';resume();return 'Aboard the canoe.'},'🛶'),
  action('Land on nearby shore','Pull the canoe ashore on a safe bank.','No time',()=>b===s.canoe&&b.aboard&&(isRiver||lakeDistance(b.x,b.z)>=.80),()=>{if(b!==s.canoe||!canoeLand())return 'Move closer to a safe bank.';resume();return 'Canoe pulled ashore.'},'🛶'),
- ...riverRouteActions39(b),...boatFreightActions39(b)];
+ ...canoeFishing41(b),...riverRouteActions39(b),...boatFreightActions39(b)];
  for(let k of canoeCargoKeys){
   if(s[k]>0)actions.push(action('Stow '+LABEL[k].toLowerCase(),'Up to five units · cargo '+lb(canoeMass(b))+' / '+cap+'.','Available '+s[k]+' · canoe '+stockCount(b.cargo[k]),()=>near()&&s[k]>0&&boatCargoRoom39(b)>=packUnits[k],()=>canoeTransfer(k,'store',b)?'Stowed cargo.':'No cargo space or stock.',ICON[k]));
   if(b.cargo[k]>0)actions.push(action('Retrieve '+LABEL[k].toLowerCase(),'Take up to five units.','Canoe '+b.cargo[k],()=>near()&&(s.homeAccess||spaceFor(k)>0),()=>canoeTransfer(k,'take',b)?'Retrieved cargo.':'Pack full.',ICON[k]));
@@ -81,7 +81,7 @@ function canoeMoving(dt){
  let b=s.canoe,river=boatId39(b)==='river';cam.yaw+=((keys.arrowright?1:0)-(keys.arrowleft?1:0))*dt*1.7;
  let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),r=(keys.d?1:0)-(keys.a?1:0);
  if(f||r||keys.arrowleft||keys.arrowright)b.route=null;
- let speed=(river?4.9:3.5)*(1-.35*clamp(canoeMass(b)/boatCargoCap39(b),0,1)),moved=false;
+ let speed=(rodSession?.trolling?1.8:river?4.9:3.5)*(1-.35*clamp(canoeMass(b)/boatCargoCap39(b),0,1)),moved=false;
  if(river&&b.route){moved=riverAutoStep39(b,dt,speed);if(!moved){cam.bob=0;b.paddling=false;return false}}
  else{
   if(!f&&!r){cam.bob=0;b.paddling=false;return false}

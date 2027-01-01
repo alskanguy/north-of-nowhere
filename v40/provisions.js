@@ -126,7 +126,7 @@ function splitFirewoodAction(station){
 }
 function localWork(station){
  if(!station)return [];
- let actions=[localFireAction(station),...localPreservation(station),plainMeal(station),syrupAction()];
+ let actions=[...processFish41(station),localFireAction(station),...localPreservation(station),plainMeal(station),syrupAction()];
  if(station.c?.stage==='cabin'){
   actions.unshift(station.c.smoker?smokerControl(station):buildSmokerAction(station));
   actions.push(splitFirewoodAction(station));

@@ -6,15 +6,16 @@ const tackleOptions=[
  {id:'spinner',name:'Spinner',key:'spinners',radius:1.45,guide:'Good for silvers, pinks and chum. Hold to retrieve slowly.',appeal:{'King salmon':.9,'Red salmon':.35,'Chum salmon':1.15,'Pink salmon':1.3,'Silver salmon':1.65}},
  {id:'fly',name:'Tied fly',key:'flies',radius:.95,guide:'Great for trout and Dolly Varden. Drift past holding fish.',appeal:{'King salmon':.48,'Red salmon':.9,'Chum salmon':.9,'Pink salmon':1.2,'Silver salmon':1.25,'Rainbow trout':1.8,'Dolly Varden':1.65}},
  {id:'spoon',name:'Casting spoon',key:'spoons',radius:1.35,guide:'Slow retrieve for kings and silvers; also good in lakes.',appeal:{'King salmon':1.28,'Red salmon':.32,'Chum salmon':.86,'Pink salmon':1.05,'Silver salmon':1.55,'Rainbow trout':1.3,'Dolly Varden':1.08}},
- {id:'jig',name:'Marabou jig',key:'jigs',radius:1.1,guide:'Short pulls, then pauses. Chum, silvers and Dolly Varden.',appeal:{'King salmon':.65,'Red salmon':.48,'Chum salmon':1.65,'Pink salmon':1.15,'Silver salmon':1.52,'Rainbow trout':1.05,'Dolly Varden':1.42}}
+ {id:'jig',name:'Marabou jig',key:'jigs',radius:1.1,guide:'Short pulls, then pauses. Chum, silvers and Dolly Varden.',appeal:{'King salmon':.65,'Red salmon':.48,'Chum salmon':1.65,'Pink salmon':1.15,'Silver salmon':1.52,'Rainbow trout':1.05,'Dolly Varden':1.42}},
+ {id:'snag',name:'Weighted snagging hook',key:'snagHooks',radius:1.7,guide:'Fictional designated salmon stations only (homestead or South River). Retrieve when a school passes.',appeal:{}}
 ];
 let rodSession=null,rodRetrieve=false,rodTackle=0,rodTipAt=0,rodMessage='',rodSpooked=new Map(),rodTime=0;
-const personalTackleMass={driftRigs:2,spinners:4,spoons:5,jigs:3};
-function rodDefaults(){return {driftRigs:5,spinners:3,spoons:0,jigs:0,sightCaughtDay:-1,sightCaught:[]}}
+const personalTackleMass={driftRigs:2,spinners:4,spoons:5,jigs:3,snagHooks:9};
+function rodDefaults(){return {driftRigs:5,spinners:3,spoons:0,jigs:0,snagHooks:0,sightCaughtDay:-1,sightCaught:[]}}
 function tackleUnitMass(k){return personalTackleMass[k]??packUnits[k]??0}
 function tackleMass(items){return Object.entries(items).reduce((w,[k,n])=>w+tackleUnitMass(k)*stockCount(n),0)}
 function permanentTackleMass(){return tackleMass(Object.fromEntries(Object.keys(personalTackleMass).map(k=>[k,s[k]])))}
-function tackleCounts(){return {driftRigs:s.driftRigs,spinners:s.spinners,flies:s.flies,spoons:s.spoons,jigs:s.jigs}}
+function tackleCounts(){return {driftRigs:s.driftRigs,spinners:s.spinners,flies:s.flies,spoons:s.spoons,jigs:s.jigs,snagHooks:s.snagHooks}}
 function movingLure(t){return t.id==='spinner'||t.id==='spoon'}
 function repairRodStock(state){
  for(let k of Object.keys(personalTackleMass))state[k]=stockCount(state[k],rodDefaults()[k]);
@@ -28,6 +29,7 @@ function rodReady(){
  if(s.weather==='Winter storm')return 'Too stormy to fish.';
  if(condition('rod')<=0)return 'Rod damaged · repair at a workbench.';
  if(!s[tackle().key])return 'No '+tackle().name.toLowerCase()+' left · T to change tackle.';
+ if(tackle().id==='snag'&&!snagZone41())return 'Snag hook: designated homestead or South River salmon station only.';
  if(s.stamina<5)return 'Rest before fishing.';
  return '';
 }
@@ -62,7 +64,7 @@ function shapeFishingActor(actor,t){
  }
  // The fish itself moves away if the player wades into its holding water.
  let old=rodSpooked.get(actor.id);
- if(waterHere(cam.x,cam.z)&&dist(cam,actor)<3.0&&(!old||old.until<t)){
+ if(waterHere(cam.x,cam.z)&&(!s.canoe.aboard||s.canoe.paddling)&&dist(cam,actor)<(s.canoe.aboard?1.4:3.0)&&(!old||old.until<t)){
   old={at:t,until:t+11,direction:cam.x>actor.x?-1:1};rodSpooked.set(actor.id,old)
  }
  if(old&&old.until>t){
@@ -122,22 +124,24 @@ function presentationQuality(f,a, retrieving=rodRetrieve){
 function strikeProbability(f,a,retrieving=rodRetrieve){
  // Most migrating salmon aren't actively feeding. Aggressive silvers/pinks
  // respond more often than reds, even when a large school is visible.
- let base={'King salmon':.17,'Red salmon':.105,'Pink salmon':.23,'Chum salmon':.20,'Silver salmon':.29,'Rainbow trout':.29,'Dolly Varden':.27}[a.name]??.18;
+ if(f.tackle.id==='snag')return !a.still&&a.name.includes('salmon')&&snagZone41(a)&&retrieving?clamp(.38+.018*level('Fishing'),0,.72):0;
+ let base={'King salmon':.36,'Red salmon':.225,'Pink salmon':.43,'Chum salmon':.42,'Silver salmon':.49,'Rainbow trout':.48,'Dolly Varden':.47}[a.name]??.35;
  let individual=.23+.77*a.seed;
  let hour=s.hour,light=(hour>=5&&hour<=10||hour>=17&&hour<=22)?1.12:.91;
  let current=clamp(1-Math.max(0,(s.creekRise||0)-.05)*1.4,.65,1);
  let day=clamp(runPulse(s.day),.55,1.35);
- let skill=1+Math.min(.40,(level('Fishing')-1)*.025)+(s.rod?.13:0);
- return clamp(base*fishAppeal(f.tackle,a)*individual*light*current*day*skill*presentationQuality(f,a,retrieving),0,.52);
+ let skill=1+Math.min(1.05,(level('Fishing')-1)*.075)+(s.rod?.18:0);
+ return clamp(base*fishAppeal(f.tackle,a)*individual*light*current*day*skill*fishTemp41()*presentationQuality(f,a,retrieving),0,.88);
 }
 function rodLand(f){
  let before=carrySnapshot(),c=f.catch;
+ if(s.canoe.aboard&&!s.homeAccess&&catchRoom41(c)<c.n){rodCancel('Canoe and pack are full; released the fish.');return;}
  if(s.sightCaughtDay!==s.day){s.sightCaughtDay=s.day;s.sightCaught=[]}
  if(!s.sightCaught.includes(f.fish.id))s.sightCaught.push(f.fish.id);
- addFish(s,c.tag,c.n);s.fishRecord[f.fish.name]=(s.fishRecord[f.fish.name]||0)+1;
+ receiveCatch41(c);s.fishRecord[f.fish.name]=(s.fishRecord[f.fish.name]||0)+1;
  wear('rod',s.rod?1:2);rodSession=null;rodRetrieve=false;xp('Fishing',22);
  advance(.22+.008*c.weight,.75);
- let message='Landed '+f.fish.name+' · '+c.weight+' lb · '+c.n+' fresh portions.'+storeOverflow(before);
+ let message='Landed '+f.fish.name+' · '+c.weight+' lb · '+c.n+(s.keepWhole41?' whole-fish yield portions.':' dressed portions.')+storeOverflow(before);
  rodMessage=message;journal(message);toast(message);save();
 }
 function rodStep(dt,t){
@@ -146,7 +150,7 @@ function rodStep(dt,t){
  // Avoid advancing a paused fight if animation frames were throttled.
  if(!rodSession)return;
  let f=rodSession;dt=clamp(dt,0,.18);
- if(s.day!==f.day||s.season===2||dist(cam,f.from)>13){rodCancel('Line brought in.');return}
+ if(s.day!==f.day||s.season===2||!f.trolling&&dist(cam,f.from)>13){rodCancel('Line brought in.');return}
  f.elapsed+=dt;f.total+=dt;
  if(f.stage==='cast'){
   let u=clamp(f.elapsed/.65,0,1);f.x=mix(f.from.x,f.to.x,u);f.z=mix(f.from.z,f.to.z,u);
@@ -155,11 +159,16 @@ function rodStep(dt,t){
  }
  if(f.stage==='drift'){
   let vel=driftVelocity(f.x,f.z,f.still),dx=cam.x-f.x,dz=cam.z-f.z,d=Math.hypot(dx,dz)||.01;
-  let pull=rodRetrieve?.95:0;
+  let trolling=f.trolling&&s.canoe.aboard,working=trolling&&s.canoe.paddling;
+  if(trolling){f.from={x:cam.x,z:cam.z};f.to={x:cam.x,z:cam.z-2};}
+  let pull=rodRetrieve?.95:working?.8:0;
   let x=f.x+(vel.x+dx/d*pull)*dt,z=f.z+(vel.z+dz/d*pull)*dt;
-  if(d<1.7&&rodRetrieve){rodCancel('Retrieved line. Cast again.');return}
-  if(d>35||f.elapsed>44){rodCancel('End of drift. Cast again.');return}
+  if(!trolling&&d<1.7&&rodRetrieve){rodCancel('Retrieved line. Cast again.');return}
+  if(d>35||f.elapsed>(trolling?90:44)){rodCancel('End of drift. Cast again.');return}
+  if(trolling&&working){let a={x:cam.x-Math.sin(cam.yaw)*2.4,z:cam.z+Math.cos(cam.yaw)*2.4};if(waterHere(a.x,a.z)&&!bridgeHere(a.x,a.z)){x=a.x;z=a.z;}}
+  if(trolling&&(!waterHere(x,z)||bridgeHere(x,z))){x=cam.x;z=cam.z;}
   if(!waterHere(x,z)||bridgeHere(x,z)){if(rodRetrieve&&d<6&&!bridgeHere(x,z))rodCancel('Retrieved line. Cast again.');else rodCancel('Tackle snagged on the bank.',Math.random()<.58);return}
+
   f.x=x;f.z=z;
   f.natural=(f.natural||0)+(rodRetrieve?0:dt);
   if(f.lastRetrieve!==rodRetrieve){
@@ -171,32 +180,32 @@ function rodStep(dt,t){
   if(f.elapsed<1.5)return;
   // Do not repeatedly roll on every animation frame as the same fish passes.
   // Give a fish one opportunity per cast after it has seen the presentation.
-  const nearby=fishActors(s,cam,t).filter(a=>!a.spooked&&a.still===f.still&&dist(f,a)<f.tackle.radius).sort((a,b)=>dist(f,a)-dist(f,b));
+  const nearby=fishActors(s,cam,t).filter(a=>!a.spooked&&a.still===f.still&&dist(f,a)<f.tackle.radius*(1+Math.min(.26,(level('Fishing')-1)*.018))).sort((a,b)=>dist(f,a)-dist(f,b));
   for(let a of nearby){
    let e=f.encounters.get(a.id)||{time:0,done:false};
    if(e.done)continue;
    e.time+=dt;f.encounters.set(a.id,e);
    if(e.time<.45)continue;
    e.done=true;
-   if(Math.random()<strikeProbability(f,a)){
+   if(Math.random()<strikeProbability(f,a,rodRetrieve||working)){
     f.fish=a;f.catch=fishCatch(a.name,clamp(a.seed*.7+Math.random()*.3,0,1));f.stage='bite';f.elapsed=0;
     f.x=a.x;f.z=a.z;rodMessage='FISH ON · click / F now to set the hook!';rodRetrieve=false;break;
    }
    if(f.elapsed>3&&dist(cam,a)<15)rodMessage='Fish passed the tackle. Keep drifting or try a different presentation.';
   }
  }else if(f.stage==='bite'){
-  if(f.elapsed>4.5){rodCancel('Missed the bite.');return}
+  if(f.elapsed>5.6+Math.min(3,(level('Fishing')-1)*.22)+(s.rod?.6:0)){xp('Fishing',3);rodCancel('Missed the bite.');return}
  }else if(f.stage==='fight'){
-  let size=f.catch.weight,skill=level('Fishing'),surge=.5+.5*Math.sin(f.elapsed*(size>15?2.4:3.8)+f.fish.phase),resistance=.75+Math.min(1.55,size/19);
+  let size=f.catch.weight,skill=level('Fishing'),surge=.5+.5*Math.sin(f.elapsed*(size>15?2.4:3.8)+f.fish.phase),resistance=(.75+Math.min(1.55,size/19))/(1+Math.min(.35,(skill-1)*.025));
   // Release line during surges. Reeling near the middle of the meter gains ground.
   let delta=(rodRetrieve?(.31+.22*surge)*resistance:-(.28+.06*(s.rod?1:0))+.17*surge*resistance);
   f.tension=clamp(f.tension+delta*dt,0,1.18);
   if(f.tension>.9)f.danger+=dt;else f.danger=Math.max(0,f.danger-dt*1.7);
   if(f.tension<.075)f.slack+=dt;else f.slack=Math.max(0,f.slack-dt*1.4);
-  if(f.danger>.9){rodCancel('Line broke under tension.',true);return}
-  if(f.slack>2.4){rodCancel('Fish shook the hook on slack line.');return}
+  if(f.danger>1.1+Math.min(.7,(skill-1)*.06)){rodCancel('Line broke under tension.',true);return}
+  if(f.slack>2.7+Math.min(1.1,(skill-1)*.09)){rodCancel('Fish shook the hook on slack line.');return}
   if(f.elapsed>105){rodCancel('The fish escaped after a long fight.');return}
-  let speed=rodRetrieve&&f.tension>.12&&f.tension<.88?(.20+skill*.009+(s.rod?.045:0))/resistance:-.018*surge;
+  let speed=rodRetrieve&&f.tension>.12&&f.tension<.88?(.24+Math.min(.19,skill*.015)+(s.rod?.055:0))/resistance:-.018*surge;
   f.progress=clamp(f.progress+speed*dt,0,1);
   let dx=cam.x-f.x,dz=cam.z-f.z,d=Math.hypot(dx,dz)||1,step=rodRetrieve&&f.tension<.9?.5:-.18*surge;
   let x=f.x+(dx/d*step+.13*Math.sin(t*3))*dt,z=f.z+(dz/d*step+.24*Math.cos(t*2))*dt;
@@ -209,8 +218,10 @@ function rodStatus(){
  if(f?.stage==='fight')return f.fish.name+' · '+f.catch.weight+' lb · '+Math.round(f.progress*100)+'% landed';
  if(f?.stage==='bite')return 'FISH ON! Set the hook.';
  if(f?.stage==='drift'){
+  if(f.trolling)return 'Trolling · paddle slowly or stop to fight';
   if(f.elapsed<1.5)return 'Rig settling…';
   if(movingLure(f.tackle))return rodRetrieve?f.tackle.name+' working · slow retrieve':f.tackle.name+' paused · hold to retrieve';
+  if(f.tackle.id==='snag')return rodRetrieve?'Working snagging hook · salmon only':'Snagging hook paused · retrieve';
   if(f.tackle.id==='jig')return rodRetrieve?'Jig rising · release to pause':'Jig sinking · short pull to lift';
   if(f.still)return 'Lake presentation · slow retrieve';
   return rodRetrieve?'Retrieving · rig dragging':'Natural downstream drift';
@@ -286,6 +297,8 @@ function drawLure(g,x,y,r,f,t){
  if(kind==='drift'){
   let shine=g.createLinearGradient(-r,0,r,0);shine.addColorStop(0,'#b7522a');shine.addColorStop(.47,'#f7ad65');shine.addColorStop(1,'#bd5934');
   g.fillStyle=shine;g.beginPath();g.ellipse(0,0,r*.57,r,0,0,TAU);g.fill();g.fillStyle='#f3e4c8';g.beginPath();g.ellipse(0,-r*.45,r*.43,r*.35,0,0,TAU);g.fill();
+ }else if(kind==='snag'){
+  g.strokeStyle='#c8d0c9';g.lineWidth=1.8;for(let j=-1;j<=1;j++){g.beginPath();g.moveTo(0,-r);g.quadraticCurveTo(j*r*1.6,r*1.9,j*r*.9,r*.35);g.stroke();}g.fillStyle='#acb4b2';g.beginPath();g.ellipse(0,-r*.4,r*.45,r*.75,0,0,TAU);g.fill();
  }else if(kind==='spinner'||kind==='spoon'){
   g.rotate(kind==='spinner'?t*8:.45*Math.sin(t*9));let a=kind==='spinner'?.45+.25*flash:.63;
   let m=g.createLinearGradient(-r,0,r,0);m.addColorStop(0,'#6d8490');m.addColorStop(.35,'#f1ecc7');m.addColorStop(.63,kind==='spoon'?'#e6a45d':'#f7faf1');m.addColorStop(1,'#8c7753');
@@ -305,6 +318,9 @@ const tackleGoods=[
  {id:'rodFlies',name:'six tied flies',items:{flies:6},price:3,max:4,desc:'For trout, Dolly Varden and salmon. Flies follow your pack loadout.'},
  {id:'rodSpoons',name:'three casting spoons',items:{spoons:3},price:5,max:4,desc:'Metal wobbling lures for kings, silvers and lake residents.'},
  {id:'rodJigs',name:'four marabou jigs',items:{jigs:4},price:4,max:4,desc:'Work in short pulls and pauses for chum and silvers.'},
+ {id:'snagHooks',name:'three weighted snagging hooks',items:{snagHooks:3},price:5,max:3,desc:'Specialized fictional salmon-station tackle.'},
+ {id:'gillNet',name:'gill net',items:{gillNets:1},price:18,max:2,desc:'Reusable net for marked fishing stations.'},
+ {id:'fishSalt',name:'salt (six portions)',items:{salt:6},price:4,max:4,desc:'For preserving dressed fish.'},
  {id:'rodUpgrade',name:'improved fishing rod',items:{},price:22,max:1,desc:'Longer casts and better durability. Replaces your starter rod.',upgrade:true}
 ];
 function tackleShopAction(g){
@@ -312,7 +328,7 @@ function tackleShopAction(g){
  const left=()=>Math.max(0,g.max-(marketStock()[g.id]||0));
  const reason=()=>!s.met?'Meet Eli first.':g.upgrade&&s.rod?'Already owned.':!left()?'Sold out until next week.':!tradeAvailable()?'Trade again tomorrow.':s.coin<cost?'Need $'+marketDollars(cost-s.coin)+' more.':freeMass()<weight?'Free '+lb(weight-freeMass())+' in your pack.':'';
  const ready=()=>!reason();
- let count=Object.keys(g.items).map(k=>s[k]+' '+({driftRigs:'rigs',spinners:'spinners',flies:'flies',spoons:'spoons',jigs:'jigs'}[k])).join(', ');
+ let count=Object.keys(g.items).map(k=>s[k]+' '+({driftRigs:'rigs',spinners:'spinners',flies:'flies',spoons:'spoons',jigs:'jigs',snagHooks:'snag hooks',gillNets:'nets',salt:'salt portions'}[k])).join(', ');
  let a=action('Buy '+g.name,g.desc+' '+left()+(g.upgrade?' in stock.':' packs in stock.')+(count?' Carrying '+count+'.':'')+(reason()?' '+reason():''),'$'+cost+(weight?' · '+lb(weight):'')+' · 30 min',ready,()=>{
   if(!ready())return 'Purchase unavailable: '+reason();
   let stock=marketStock();stock[g.id]=(stock[g.id]||0)+1;s.coin-=cost;

@@ -37,7 +37,7 @@ function fishSpecies(t,day=s.day,q=Math.random()){
 }
 function fishCatch(species,roll=Math.random()){
  let run=salmonRuns.find(r=>r.name===species);
- let range=run?run.lb:[2,5],weight=Math.round((range[0]+(range[1]-range[0])*roll)*10)/10;
+ let range=run?run.lb:[.8,5.5],u=clamp(roll,0,1),weight=Math.round((range[0]+(range[1]-range[0])*u+Math.max(0,u-.92)*range[1]*3)*10)/10;
  return {weight,n:Math.max(1,Math.round(weight*.67/2)),tag:run?'salmon':'trout'};
 }
 function fishingSeasonText(t){
@@ -65,11 +65,11 @@ function fishActors(state,view,t){
    for(let [ri,run] of [...salmonRuns,...residentRuns].entries()){
     const local=rng(91825+section*113+ri*1291),strength=ri<5?dailySalmonStrength(run,state.day):.25;
     const pool=.46+holdingWater(section+6)*.92;
-    const count=ri<5?Math.min(8,Math.floor(strength*4.8*pool+local())):(local()>.45?1:0);
+    const count=ri<5?Math.min(9,Math.floor(strength*5.35*pool+local())):(local()>.45?1:0);
     for(let i=0;i<count;i++){
      let seed=local(),phase=local()*TAU,lane=(local()-.5)*3.4;
      let scale=run.size*(.84+local()*.29),travel=seed>.60?.32+.25*seed:0;
-     let start=local()*12;
+     let raw=local()*12,start=ri<5&&count>=3?mix(raw,3.5+((ri*2.7+section*.11+12)%4),.47):raw;
      let z=section+((start-t*travel+Math.sin(t*.6+phase)*.18)%12+12)%12;
      let x=streamX(z)+lane+.13*Math.sin(t*1.7+phase);
      if(waterHere(x,z))add(run,'creek:'+section+':'+ri+':'+i,x,z,scale,seed,phase,strength,travel);
@@ -96,7 +96,7 @@ function salmonMesh(state,cam,t){
     const {run,scale,seed,phase,strength,x,z,surface,still,seasonal}=fish;
     let period=23+seed*25+(still?23:0),waterPhase=((t+phase*7)%period)/period;
     let jump=fish.hooked?Math.max(0,Math.sin(t*5+phase))*.55:waterPhase<.045&&seed>.27?Math.sin(waterPhase/.045*Math.PI)*.56:0;
-    let y=surface-.08-scale*.055-(1-seed)*.06+jump,A=Math.sin(t*(fish.spooked?10:5.4)+phase),tail=A*.15*scale;
+    let y=surface-.065-scale*.055-(1-seed)*.10+jump,A=Math.sin(t*(fish.spooked?10:5.4)+phase),tail=A*.15*scale;
     let forward=still?[Math.cos(t*.3+phase),Math.sin(t*.3+phase)]:[streamX(z-.4)-streamX(z+.4),-.8],len=Math.hypot(...forward);
     let ux=forward[0]/len,uz=forward[1]/len;
     const point=(l,w,h)=>[x+ux*l-uz*w,y+h,z+uz*l+ux*w];
@@ -106,15 +106,16 @@ function salmonMesh(state,cam,t){
     bright=clamp(bright+(1-spawn)*.18-spawn*.22,.03,.92);
     let body=shade(color(run.body),color('aab7b5'),bright),head=shade(color(run.head),color('899d99'),bright);
     const rings=[[-.48,.021,.026],[-.36,.054,.057],[-.22,.092,.108],[.02,.113,.135],[.20,.094,.11],[.34,.059,.067],[.45,.019,.025],[.49,0,.004]];
-    const p=(r,k)=>point(r[0]*scale,Math.sin(k*TAU/8)*r[1]*scale,Math.cos(k*TAU/8)*r[2]*scale*(run.hump&&r[0]===.05?1.4:1));
+    const p=(r,k)=>point(r[0]*scale,Math.sin(k*TAU/8)*r[1]*scale,Math.cos(k*TAU/8)*r[2]*scale*(run.hump&&Math.abs(r[0])<.05?1.35:1));
     for(let j=0;j<rings.length-1;j++)for(let k=0;k<8;k++){
      let angle=(k+.5)*TAU/8,belly=clamp(-Math.cos(angle),0,1),back=clamp(Math.cos(angle),0,1);
-     let col=j>=5?head:shade(tint(body,1-back*.29),color('c7d0c3'),belly*.37);
+     let col=j>=5?head:shade(tint(body,1-back*.32),color('d9ded2'),belly*.62);
+     if(j>0&&j<5&&Math.abs(Math.cos(angle))<.72)col=shade(col,color('c4d9d2'),.20+.12*Math.sin(t*2+phase+j));
      if(j===4)col=shade(col,head,.22);
      if(run.bars&&j%2===1)col=shade(col,color('87444b'),.55);
      m.quad(p(rings[j],k),p(rings[j],k+1),p(rings[j+1],k+1),p(rings[j+1],k),col);
     }
-    let ped=point(-.47*scale,0,0),fork=point(-.61*scale,tail,0);
+    let ped=point(-.47*scale,tail*.20,0),fork=point(-.61*scale,tail,0);
     m.tri(ped,point(-.72*scale,tail,.18*scale),fork,head);
     m.tri(ped,fork,point(-.76*scale,tail,-.17*scale),tint(head,.82));
     m.tri(point(-.30*scale,0,.056*scale),point(-.38*scale,0,.122*scale),point(-.40*scale,0,.042*scale),head);
@@ -123,12 +124,13 @@ function salmonMesh(state,cam,t){
      m.tri(point(.12*scale,side*.07*scale,-.03*scale),point(-.10*scale,side*.20*scale,-.09*scale),point(-.09*scale,side*.09*scale,.02*scale),head);
      m.box(...[point(.33*scale,side*.048*scale,.027*scale)[0],point(.33*scale,side*.048*scale,.027*scale)[1],point(.33*scale,side*.048*scale,.027*scale)[2]],.018,.018,.018,color('182b28'));
     }
+    for(let side of [-1,1]){let a=point(.22*scale,side*.086*scale,.093*scale),b=point(.18*scale,side*.095*scale,-.055*scale);m.beam(a,b,.012*scale,tint(head,.65),3);}
     if(run.spots)for(let j=0;j<5;j++){
      let l=(-.27+j*.11)*scale,w=(j%2?.048:-.048)*scale;
      let a=point(l,w,.114*scale);m.box(a[0],a[1],a[2],.022,.01,.026,color('343b38'));
     }
     // Wake and expanding leap rings, just above the water surface.
-    let radius=jump>0?.17:waterPhase<.10&&seed>.27?.22+waterPhase*4:.08;
+    let radius=jump>0?.22:waterPhase<.10&&seed>.27?.22+waterPhase*5:.065;
     for(let k=0;k<14;k++){
      let a=k*TAU/14,b=(k+1)*TAU/14;
      const ring=(a,r)=>[x+Math.cos(a)*r,surface+.014,z+Math.sin(a)*r*(jump?1:1.4)];
@@ -146,6 +148,7 @@ function salmonMesh(state,cam,t){
      m.tri([xx-.022,surface+.03,zz],[xx+.022,surface+.03,zz],[xx,surface+.08+jump*.38,zz+.025],color('e0ebe1'));
     }
  }
+ netVisual41(m,state,cam,t);
  return m;
 }
 function salmonBuffer(renderer,state,cam,t){

@@ -26,8 +26,8 @@ const wildDefaults=Object.fromEntries(wildKeys.map(k=>[k,0]));
 const stockWeights={food:50,fresh:200,wood:150,logs:1500,sup:50,seeds:10,hide:200,stone:125,stick:50,rawHide:400,rawPelt:125,pelt:75,traps:150,feathers:1,flies:1,...extraStockWeights,...pantryWeights,...wildWeights};
 const stockKeys=Object.keys(stockWeights);
 const packUnits=Object.freeze({...stockWeights,water:75,ammo:4,arrows:5});
-const pocketTargets={spices:8,flour:4,oil:4,herbs:4,syrup:2,potatoes:2,carrots:2,onions:2,peas:2,flies:3};
-const defaultLoadout={food:18,fresh:2,wood:10,logs:0,sup:12,seeds:0,hide:2,stone:4,stick:6,rawHide:3,rawPelt:4,pelt:6,traps:4,feathers:4,flies:6,...Object.fromEntries(Object.keys(extraStockWeights).map(k=>[k,0])),...pantryDefaults,...wildDefaults,...pocketTargets,flies:6};
+const pocketTargets={gillNets:1,salt:4,spices:8,flour:4,oil:4,herbs:4,syrup:2,potatoes:2,carrots:2,onions:2,peas:2,flies:3};
+const defaultLoadout={food:18,fresh:2,wood:10,logs:0,sup:12,seeds:0,hide:2,stone:4,stick:6,rawHide:3,rawPelt:4,pelt:6,traps:4,feathers:4,flies:6,...Object.fromEntries(Object.keys(extraStockWeights).map(k=>[k,0])),...pantryDefaults,...wildDefaults,...pocketTargets,flies:6,gillNets:1,salt:4};
 const blankStock=()=>Object.fromEntries(stockKeys.concat('water').map(k=>[k,0]));
 function regionDefaults(){return {...pantryDefaults,...wildDefaults,homeStock:blankStock(),homeLoadout:{...defaultLoadout},homeAccess:null,pocketKitVersion:1,autoPackJobs:true,autoCampLoadout:true,remoteAccess:null,remoteCamps:{},iceHoles:{},iceFishingDays:{}}}
 function stockCount(value,fallback=0){
@@ -261,6 +261,7 @@ function drawRegionalMap(){
  function pin(p,label,col,shape){let [x,z]=pt(p.x,p.z);g.fillStyle=col;g.strokeStyle='#203026';g.lineWidth=2;g.beginPath();if(shape==='diamond'){g.moveTo(x,z-8);g.lineTo(x+8,z);g.lineTo(x,z+8);g.lineTo(x-8,z);g.closePath()}else if(shape==='square')g.rect(x-6,z-6,12,12);else g.arc(x,z,6,0,TAU);g.fill();g.stroke();g.font='bold 13px system-ui';let w=g.measureText(label).width;let xx=clamp(x+9,4,size-w-8),zz=clamp(z+(label==='Willow Lake'?-25:-10),16,size-6);g.strokeStyle='#172820';g.lineWidth=4;g.strokeText(label,xx,zz);g.fillStyle='#f2ebd8';g.fillText(label,xx,zz)}
  g.strokeStyle='#e3c18599';g.setLineDash([4,4]);let [hx,hz]=pt(world.camp.x,world.camp.z);g.beginPath();g.arc(hx,hz,HOME_RADIUS*k,0,TAU);g.stroke();g.setLineDash([]);
  pin(world.camp,'Homestead','#efca85','diamond');pin(world.neighbor,'Eli','#e1ad6d');pin(lake,'Willow Lake','#9fced9');for(let p of remoteSites)pin(p,p.name,campState(p)?'#f0ca82':'#ded5b5',campState(p)?'square':'dot');
+ for(let id of Object.keys(s.netSets41||{})){let p=fishSite41(id);if(p)pin(p,'Gill net','#efa95b','diamond');}
  for(let item of surveySites){let p=surveyPoint(item);if(s.discoveries?.[p.id])pin(p,p.name,'#a3d9b8','diamond')}
  let plant=wildMarker();if(plant)pin(plant,plant.name,'#dcf387','diamond');
  for(let t of lumberTargets())if(t.type==='sawmill'||t.improvement&&['barn','shed','shelter','bridge','dock'].includes(t.improvement))pin(t,t.name,'#c6b588','square');

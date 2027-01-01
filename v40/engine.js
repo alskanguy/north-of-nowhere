@@ -274,7 +274,7 @@ c+=vec3(.11,.15,.14)*foam*edge+vec3(.045,.072,.067)*seam*riffle;
 c=mix(c,vec3(.11,.23,.21)*max(.22,uDay),pool*inCreek*.12);
 float glint=pow(max(0.,sin(vPos.x*17.+vPos.z*4.-uTime*2.8)),28.)*smoothstep(.55,.88,noise(vPos.xz*1.8));
 c+=vec3(.048,.070,.065)*glint*(.35+riffle*.65);
-waterOpacity=clamp(.39+fres*.27+pool*inCreek*.12+riffle*.035-edge*.14,.32,.78);}
+waterOpacity=clamp(.32+fres*.29+pool*inCreek*.10+riffle*.045-edge*.13,.25,.76);}
 ${frontierSurfaceShader}
 LIGHTING_PASS
 ${groundLightShader}

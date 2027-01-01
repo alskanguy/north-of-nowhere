@@ -224,6 +224,7 @@ function stashTags(b,pile){
 }
 function setAside(k,n,old=null){
  if(!n||s.homeAccess||n>s[k])return '';
+ if(s.canoe.aboard&&canoeCargoKeys.includes(k)&&boatCargoRoom39(s.canoe)>=n*packUnits[k]){let b=s.canoe;if(k==='fresh')moveSpoilage('pack','boat:'+boatId39(b),n,s.fresh);setAsideTags(b.cargo,k,n,old);b.cargo[k]=stockCount(b.cargo[k])+n;s[k]-=n;return 'canoe cargo';}
  if(eliAt40()&&stockKeys.includes(k)){
   if(k==='fresh')moveSpoilage('pack','home',n,s.fresh);
   setAsideTags(s.homeStock,k,n,old);s.homeStock[k]=stockCount(s.homeStock[k])+n;s[k]-=n;return 'homestead storage';

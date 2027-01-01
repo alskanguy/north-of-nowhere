@@ -113,8 +113,8 @@ function lumberTargets(state=s){
 }
 function lumberSales(){
  return [['boards',4,7],['beams',1,5],['posts',2,5],['syrup',1,4]].map(([k,n,price])=>{
-  let ready=()=>s.met&&tradeAvailable()&&s[k]>=n;
-  return action('Sell '+LABEL[k].toLowerCase(),'Value-added goods for Eli.',''+n+' → $'+price,ready,()=>{if(!ready())return 'Trade unavailable.';s[k]-=n;s.coin+=price;useTrade();return 'Sold '+n+' '+LABEL[k].toLowerCase()+' for $'+price+'.'},ICON[k]);
+  let ready=()=>s.met&&tradeAvailable()&&eliQty40(k)>=n;
+  return action('Sell '+LABEL[k].toLowerCase(),'Value-added goods for Eli. · '+eliQty40(k)+' available',''+n+' → $'+price,ready,()=>{if(!ready()||!eliSpend40(k,n))return 'Trade unavailable.';s.coin+=price;useTrade();return 'Sold '+n+' '+LABEL[k].toLowerCase()+' for $'+price+'.'},ICON[k]);
  });
 }
 function annexInterior(x,z,state=s){return !!built37('annex',state)&&x>-12.6&&x<-8.03&&Math.abs(z+6)<2.25}

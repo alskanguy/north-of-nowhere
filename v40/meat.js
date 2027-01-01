@@ -87,7 +87,7 @@ function meatQuote(k){
  let week=Math.floor(s.day/7),winter=s.season===2;
  if(s.butcher?.week!==week)s.butcher={week,fresh:0,food:0};
  let cap=k==='fresh'?240:300,price=k==='fresh'?1:(winter?2:1.5);
- let left=Math.max(0,cap-s.butcher[k]),available=(s.homeAccess?0:meatQty(s,k))+(k==='fresh'?onBoardMeat():0);
+ let left=Math.max(0,cap-s.butcher[k]),available=(s.homeAccess?0:eliQty40(k,'meat'))+(k==='fresh'?onBoardMeat()+eliBoatMeat40():0);
  return {price,left,available,max:Math.min(left,available)};
 }
 function sellMeat(k,n){
@@ -96,7 +96,7 @@ function sellMeat(k,n){
  let remaining=n;
  if(k==='fresh'){
   // Oldest bagged meat goes first. The hide and the bags still at the kill
-  // stay untouched. No inventory can be drawn from a distant location.
+  // stay untouched. Stored canoe game and tagged provisions can also trade.
   for(let h of Object.values(s.fieldLoads).sort((a,b)=>b.age-a.age)){
    if(!remaining)break;
    for(let b of h.loaded){
@@ -106,8 +106,9 @@ function sellMeat(k,n){
    h.loaded=h.loaded.filter(b=>b.n);
    if(!h.loaded.length&&!h.bags.length){delete s.fieldLoads[h.id];if(s.haulTrack===h.id)s.haulTrack=null}
   }
-  if(remaining)takeFresh(s,remaining);
- }else spendStock(s,'food',remaining,true);
+  remaining=eliSpendBoatMeat40(remaining);
+  if(remaining)eliSpend40('fresh',remaining,'meat');
+ }else eliSpend40('food',remaining,'meat');
  let cash=n*q.price;
  s.butcher[k]+=n;s.coin+=cash;
  advance(.5);xp('Trading',Math.min(35,n));
@@ -115,7 +116,7 @@ function sellMeat(k,n){
 }
 function meatRow(k){
  let q=meatQuote(k),fresh=k==='fresh',n=Math.min(q.max,10),lock=q.max?'':'disabled';
- return '<div class="meat-row"><div><strong>'+(fresh?'Fresh meat':'Preserved meat')+'</strong><small>$'+(q.price%1?q.price.toFixed(2):q.price)+' each · '+q.available+' carried · '+q.left+' wanted</small></div>'+
+ return '<div class="meat-row"><div><strong>'+(fresh?'Fresh meat':'Preserved meat')+'</strong><small>$'+(q.price%1?q.price.toFixed(2):q.price)+' each · '+q.available+' available · '+q.left+' wanted</small></div>'+
  '<div class="meat-input"><input type="number" min="'+(n?1:0)+'" max="'+q.max+'" step="1" id="meatQty-'+k+'" data-meat-qty="'+k+'" aria-label="'+(fresh?'Fresh':'Preserved')+' portions to sell" value="'+n+'" '+lock+'>'+
  '<button data-meat-max="'+k+'" '+lock+'>Max</button><button class="primary" id="meatSell-'+k+'" data-meat-sell="'+k+'" '+lock+'>'+(n?'Sell · $'+marketDollars(n*q.price):!q.left?'Filled':'None')+'</button></div></div>';
 }
@@ -123,7 +124,7 @@ function meatMarket(){
  if(!s.met)return '';
  let remaining=7-s.day%7;
  return '<section class="meat-market"><header><strong>ELI’S MEAT MARKET</strong><small>New orders in '+remaining+(remaining===1?' day':' days')+'</small></header>'+
- meatRow('fresh')+meatRow('food')+'<small>30 min per sale · Separate from daily trades. Sell directly from game bags or your pack. Keep the hides. Older mixed food still trades as provisions.</small></section>';
+ meatRow('fresh')+meatRow('food')+'<small>30 min per sale · Separate from daily trades. Sell directly from loaded game bags and all linked storage. Keep the hides. Older mixed food still trades as provisions.</small></section>';
 }
 function meatInput(k){
  let q=meatQuote(k),el=$('meatQty-'+k),n=Number(el.value),btn=$('meatSell-'+k);

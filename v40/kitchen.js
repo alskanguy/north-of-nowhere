@@ -18,8 +18,8 @@ function groceryActions(){
  return goods.map(([id,name,items,price,max,description])=>{
   const weight=supplyMass(items),cost=Math.max(1,Math.round(price*priceFactor()));
   const left=()=>Math.max(0,max-(marketStock()[id]||0));
-  const ready=()=>s.met&&tradeAvailable()&&s.coin>=cost&&left()>0&&freeMass()>=weight;
-  let hint=!s.met?'Meet Eli first.':!left()?'Sold out this week.':!tradeAvailable()?'Trade again tomorrow.':s.coin<cost?'Need $'+marketDollars(cost-s.coin)+' more.':freeMass()<weight?'Free '+lb(weight-freeMass())+' in your pack.':left()+' left this week.';
+  const ready=()=>s.met&&tradeAvailable()&&s.coin>=cost&&left()>0&&(eliAt40()||freeMass()>=weight);
+  let hint=!s.met?'Meet Eli first.':!left()?'Sold out this week.':!tradeAvailable()?'Trade again tomorrow.':s.coin<cost?'Need $'+marketDollars(cost-s.coin)+' more.':freeMass()<weight?(eliAt40()?'Excess goes to homestead storage.':'Free '+lb(weight-freeMass())+' in your pack.') :left()+' left this week.';
   let a=action('Buy '+name,description+' '+hint,'$'+cost+' · '+lb(weight),ready,()=>{
    if(!ready())return 'Purchase unavailable.';
    let stock=marketStock();s.coin-=cost;stock[id]=(stock[id]||0)+1;
